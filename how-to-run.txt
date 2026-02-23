@@ -1,0 +1,129 @@
+============================================================
+  EduSmart AI Tutor — HOW TO RUN
+  Last updated: 2026-02-23
+============================================================
+
+OPTION A — Run Locally (Python)
+────────────────────────────────────────────────────────────
+
+STEP 1: Prerequisites
+  • Python 3.11 or higher  →  https://python.org/downloads
+  • pip (comes with Python)
+  • Optional: Google Gemini API key (free at https://aistudio.google.com)
+
+STEP 2: Install dependencies
+  Open a terminal in the project root folder and run:
+
+    pip install -r requirements.txt
+
+STEP 3: Set your API key (optional but recommended)
+  Edit the .env file at the project root and set:
+
+    GOOGLE_API_KEY=your_actual_key_here
+
+  Without a key, the AI Solver will still work using the
+  built-in knowledge base (20+ math topics).
+
+STEP 4: Start the server
+
+    cd backend
+    python app.py
+
+STEP 5: Open in browser
+  http://localhost:5000
+
+  Register a new account, then log in to access all modules.
+
+────────────────────────────────────────────────────────────
+
+
+OPTION B — Run with Docker (Recommended for Production)
+────────────────────────────────────────────────────────────
+
+STEP 1: Prerequisites
+  • Docker Desktop  →  https://docker.com/products/docker-desktop
+  • Docker Compose (included in Docker Desktop)
+
+STEP 2: Set your API key
+  Edit the .env file at the project root:
+
+    GOOGLE_API_KEY=your_actual_key_here
+    FLASK_SECRET_KEY=change_this_to_a_long_random_string
+
+STEP 3: Build and start
+
+    docker-compose up --build
+
+  First run takes ~2-3 minutes to download and build the image.
+
+STEP 4: Open in browser
+  http://localhost:5000
+
+STEP 5: Stop the app
+
+    docker-compose down                 ← stops, keeps your data
+    docker-compose down -v              ← stops AND deletes all data
+
+STEP 6: Run in background (detached mode)
+
+    docker-compose up --build -d        ← starts silently
+    docker-compose logs -f              ← view live logs
+    docker-compose down                 ← stop
+
+
+────────────────────────────────────────────────────────────
+
+
+QUICK REFERENCE — Useful Commands
+────────────────────────────────────────────────────────────
+
+Local development:
+  python backend/app.py                 ← start server
+  Ctrl+C                                ← stop server
+
+Docker:
+  docker-compose up --build             ← build + start
+  docker-compose up --build -d          ← build + start (background)
+  docker-compose down                   ← stop
+  docker-compose logs -f                ← view logs
+  docker ps                             ← list running containers
+  docker-compose down -v                ← stop + delete volume
+
+
+────────────────────────────────────────────────────────────
+
+
+APP CREDENTIALS (Demo Account)
+────────────────────────────────────────────────────────────
+
+  On first run, register a new account at the login page.
+  Demo: Email = test@test.com  |  Password = test123
+  (Register this account on first launch if it doesn't exist)
+
+
+────────────────────────────────────────────────────────────
+
+
+TROUBLESHOOTING
+────────────────────────────────────────────────────────────
+
+Problem: "ModuleNotFoundError"
+  Solution: pip install -r requirements.txt
+
+Problem: Port 5000 already in use
+  Solution (Windows): netstat -ano | findstr :5000
+                      taskkill /PID <pid> /F
+  Solution (Mac/Linux): lsof -ti:5000 | xargs kill
+
+Problem: AI Solver shows "built-in answer" instead of AI
+  Cause: Google API key missing or invalid
+  Solution: Add your key to .env → GOOGLE_API_KEY=your_key
+
+Problem: Database errors on first run
+  Solution: Delete database.db and restart — it recreates automatically
+
+Problem: Docker build fails
+  Solution: docker system prune -f  (clears cache)
+            docker-compose up --build  (fresh build)
+
+============================================================

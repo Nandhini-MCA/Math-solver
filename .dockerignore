@@ -1,0 +1,54 @@
+# ── Python runtime artifacts ───────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+.Python
+
+# ── Virtual environments ───────────────────────────────
+venv/
+.venv/
+env/
+ENV/
+
+# ── Development/test files (not needed in image) ───────
+test_*.py
+debug_*.py
+check_*.py
+list_*.py
+*.txt
+!requirements.txt
+
+# ── Local database (runtime volume handles this) ───────
+database.db
+*.db
+*.sqlite
+*.sqlite3
+
+# ── Secrets — never bake into image ───────────────────
+.env
+.env.*
+secrets/
+
+# ── Git ────────────────────────────────────────────────
+.git/
+.gitignore
+.gitattributes
+
+# ── IDE / Editor files ─────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*.DS_Store
+Thumbs.db
+
+# ── Docker files themselves ────────────────────────────
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# ── Logs ──────────────────────────────────────────────
+*.log
+logs/

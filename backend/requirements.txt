@@ -1,0 +1,7 @@
+Flask
+Werkzeug
+google-generativeai
+Pillow
+sympy
+flask-sqlalchemy
+gunicorn

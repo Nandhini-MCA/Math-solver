@@ -1,0 +1,54 @@
+# ============================================================
+#  EduSmart AI Tutor — docker-compose.yml
+#  Runs the Flask app with a persistent SQLite database volume
+# ============================================================
+
+version: "3.9"
+
+services:
+
+  # ── Main Flask Application ─────────────────────────────────
+  edusmart:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: edusmart_app
+    restart: unless-stopped # auto-restart on crash or reboot
+
+    ports:
+      - "5000:5000" # host:container  →  http://localhost:5000
+
+    environment:
+      # ── App settings ──
+      FLASK_ENV: production
+      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY:-change_this_secret_key_in_production}
+
+      # ── Google Gemini API (set your real key in .env file) ──
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-AIzaSyDIlj3qrFoBy8JybmlVK4PuOuBfWXJjMNI}
+
+      # ── Database path (inside container, persisted via volume) ──
+      DATABASE_PATH: /app/data/database.db
+
+    volumes:
+      # Persist the SQLite database file across container restarts
+      - edusmart_data:/app/data
+
+    healthcheck:
+      test: [ "CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000')" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+    # Resource limits (tune as needed)
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          memory: 128M
+
+# ── Named Volumes ──────────────────────────────────────────
+volumes:
+  edusmart_data:
+    driver: local

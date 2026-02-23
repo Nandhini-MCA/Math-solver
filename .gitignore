@@ -1,0 +1,36 @@
+# Secrets — NEVER commit these
+.env
+
+# Python runtime
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# SQLite database
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.DS_Store
+Thumbs.db
+
+# Logs & temp files
+*.log
+logs/
+ai_test_result.txt
+ai_test_v2.txt
+models_detail.txt
+models_detail_utf8.txt
+models_list.txt

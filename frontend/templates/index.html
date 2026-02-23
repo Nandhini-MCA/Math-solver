@@ -1,0 +1,188 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- 1. Auth Pages (Login + Register) -->
+{% include 'login.html' %}
+
+<!-- 2. Main Dashboard (shown after login) -->
+<div id="dashboard" class="container-fluid hidden" style="height: 100vh; overflow: hidden; padding: 0;">
+    <div class="row h-100 g-0">
+
+        <!-- ======= SIDEBAR ======= -->
+        <div id="mainSidebar" class="bg-white border-end d-flex flex-column justify-content-between p-3"
+            style="position: absolute; z-index: 1000; height: 100%; width: 280px; left: -280px; transition: all 0.3s; box-shadow: 2px 0 15px rgba(0,0,0,0.15);">
+
+            <div>
+                <!-- User Greeting -->
+                <div class="d-flex justify-content-between align-items-center mb-4 px-2">
+                    <h3 class="fw-bold text-dark m-0">Hi, <span id="displayUser" class="text-primary">User</span> 👋
+                    </h3>
+                    <button class="btn btn-sm btn-light border" onclick="toggleSidebar()" title="Close menu">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                </div>
+
+                <!-- Navigation Links -->
+                <!-- Solver -->
+                <button class="nav-btn active" id="navBtn-ai" onclick="switchTab('ai', this); toggleSidebar();">
+                    <i class="bi bi-magic"></i> Solver
+                </button>
+                <!-- Formulas -->
+                <button class="nav-btn" id="navBtn-formulas" onclick="switchTab('formulas', this); toggleSidebar();">
+                    <i class="bi bi-book"></i> Formulas
+                </button>
+                <!-- Calculator -->
+                <button class="nav-btn" id="navBtn-calc"
+                    onclick="switchTab('calc', this); toggleSidebar(); onCalcTabOpen();">
+                    <i class="bi bi-calculator"></i> Calculator
+                </button>
+                <!-- Settings -->
+                <button class="nav-btn" id="navBtn-settings"
+                    onclick="switchTab('settings', this); toggleSidebar(); onSettingsTabOpen();">
+                    <i class="bi bi-gear"></i> Settings
+                </button>
+
+                <!-- Logout -->
+                <button class="nav-btn text-danger mt-2" onclick="doLogout()">
+                    <i class="bi bi-box-arrow-right"></i> Log Out
+                </button>
+            </div>
+
+            <!-- Signed-in User Info -->
+            <div class="mt-3 p-3 bg-light rounded d-flex align-items-center border">
+                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3"
+                    style="width: 40px; height: 40px; font-size: 18px; flex-shrink: 0;">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+                <div style="overflow: hidden;">
+                    <small class="text-muted d-block" style="font-size: 11px;">Signed in as</small>
+                    <span id="displayEmail" class="fw-bold text-dark text-truncate d-block" style="font-size: 13px;">
+                        email@example.com
+                    </span>
+                </div>
+            </div>
+
+        </div>
+        <!-- ======= END SIDEBAR ======= -->
+
+        <!-- ======= CONTENT AREA ======= -->
+        <div class="col-12 h-100 p-0" id="mainContent" style="transition: all 0.3s; margin-left: 0;">
+
+            <!-- Top Bar -->
+            <div class="d-flex align-items-center p-3" style="background: rgba(255,255,255,0.1);">
+                <button class="btn btn-light shadow-sm me-3 border" onclick="toggleSidebar()"
+                    style="font-size: 20px; padding: 5px 12px;">
+                    <i class="bi bi-list"></i>
+                </button>
+                <h4 class="m-0 fw-bold text-white" id="pageTitle">Dashboard</h4>
+            </div>
+
+            <!-- Pages Container -->
+            <div class="container-fluid h-100 p-0">
+                {% include 'ai_solver.html' %}
+                {% include 'calculator.html' %}
+                {% include 'formulas.html' %}
+                {% include 'settings.html' %}
+            </div>
+
+        </div>
+        <!-- ======= END CONTENT AREA ======= -->
+
+    </div>
+</div>
+
+<script>
+    // ============================================================
+    // SIDEBAR TOGGLE
+    // ============================================================
+    let isSidebarOpen = false;
+
+    function toggleSidebar() {
+        const sidebar = document.getElementById('mainSidebar');
+        isSidebarOpen = !isSidebarOpen;
+        sidebar.style.left = isSidebarOpen ? '0' : '-280px';
+    }
+
+    // ============================================================
+    // TAB NAVIGATION
+    // Maps tab names to page titles shown in the top bar
+    // ============================================================
+    const tabTitles = {
+        ai: '🧮 AI Solver',
+        formulas: '📖 Formulas',
+        calc: '🔢 Calculator',
+        settings: '⚙️ Settings'
+    };
+
+    function switchTab(tabName, btn) {
+        // Hide all section panels
+        document.querySelectorAll('.section-content').forEach(el => el.classList.add('hidden'));
+        // Show the selected one
+        const section = document.getElementById('section-' + tabName);
+        if (section) section.classList.remove('hidden');
+        // Update active nav button
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        // Update page title
+        document.getElementById('pageTitle').textContent = tabTitles[tabName] || 'Dashboard';
+    }
+
+    // ============================================================
+    // LOGIN HANDLER (called from login.html)
+    // ============================================================
+    async function doLogin() {
+        const emailVal = document.getElementById('loginEmail').value.trim();
+        const passVal = document.getElementById('loginPass').value;
+
+        const res = await fetch('/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: emailVal, password: passVal })
+        });
+        const data = await res.json();
+
+        if (data.status === 'success') {
+            // Hide auth screens
+            document.getElementById('login-page').classList.add('hidden');
+            document.getElementById('dashboard').classList.remove('hidden');
+
+            // Set sidebar user info
+            document.getElementById('displayUser').innerText = data.username;
+            document.getElementById('displayEmail').innerText = emailVal;
+
+            // Default to AI Solver tab
+            switchTab('ai', document.getElementById('navBtn-ai'));
+
+            // Restore saved theme (Part 3)
+            initTheme();
+
+        } else {
+            document.getElementById('loginError').innerText = data.message || 'Login failed.';
+        }
+    }
+
+    // ============================================================
+    // LOGOUT
+    // ============================================================
+    async function doLogout() {
+        try { await fetch('/logout', { method: 'POST' }); } catch (_) { }
+        location.reload();
+    }
+
+    // ============================================================
+    // KEYBOARD SHORTCUTS (Calculator tab only)
+    // ============================================================
+    document.addEventListener('keydown', function (e) {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (document.getElementById('dashboard').classList.contains('hidden')) return;
+        if (document.getElementById('section-calc').classList.contains('hidden')) return;
+
+        if (e.key === 'Enter') { e.preventDefault(); solve(); }
+        if (e.key === 'Backspace') { e.preventDefault(); backspace(); }
+        if (e.key === 'Escape') { clearCalc(); }
+        if ('0123456789+-*/.()'.includes(e.key)) press(e.key);
+    });
+</script>
+
+{% endblock %}

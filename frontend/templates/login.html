@@ -1,0 +1,133 @@
+<!-- LOGIN PAGE -->
+<div id="login-page" class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-5 glass-box">
+            <h2 class="text-center fw-bold mb-4">Login</h2>
+
+            <label class="fw-bold text-muted small">Email</label>
+            <div class="input-group mb-3">
+                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                <input type="email" id="loginEmail" class="form-control" placeholder="student@study.com">
+            </div>
+
+            <label class="fw-bold text-muted small">Password</label>
+            <div class="input-group mb-4">
+                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                <input type="password" id="loginPass" class="form-control" placeholder="••••••••">
+                <span class="input-group-text" onclick="togglePass('loginPass')"><i class="bi bi-eye"></i></span>
+            </div>
+
+            <button class="btn btn-grad" onclick="doLogin()">LOGIN</button>
+            <p class="text-center mt-3 small">
+                New user? <a href="#" onclick="showRegister()" class="text-primary fw-bold">Create Account</a>
+            </p>
+            <div id="loginError" class="text-danger text-center small mt-2"></div>
+        </div>
+    </div>
+</div>
+
+<!-- REGISTER PAGE -->
+<div id="register-page" class="container hidden">
+    <div class="row justify-content-center">
+        <div class="col-md-6 glass-box">
+            <h3 class="text-center fw-bold mb-3">Register</h3>
+            <div class="row g-2">
+                <div class="col-6"><input type="text" id="regName" class="form-control" placeholder="Username"></div>
+                <div class="col-6"><input type="number" id="regAge" class="form-control" placeholder="Age"></div>
+                <div class="col-12 mt-2"><input type="email" id="regEmail" class="form-control"
+                        placeholder="Email Address"></div>
+
+                <div class="col-12 mt-2">
+                    <select id="eduType" class="form-control" onchange="toggleEdu()">
+                        <option value="school">School Student</option>
+                        <option value="college">College Student</option>
+                    </select>
+                </div>
+
+                <div class="col-12 mt-2" id="schoolBox">
+                    <select id="schoolDetail" class="form-control">
+                        {% for i in range(1, 13) %}<option>Class {{ i }}</option>{% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-12 hidden" id="collegeBox">
+                    <div class="input-group mt-2">
+                        <select id="collegeStream" class="form-control" onchange="updateYears()">
+                            <option value="Arts / Science">Arts / Science</option>
+                            <option value="Engineering">Engineering</option>
+                        </select>
+                        <select id="collegeYear" class="form-control">
+                            <option>Year 1</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div class="col-12 mt-3">
+                    <div class="input-group">
+                        <input type="password" id="regPass" class="form-control"
+                            placeholder="Create Password (Min 6 chars)">
+                        <span class="input-group-text" onclick="togglePass('regPass')"><i class="bi bi-eye"></i></span>
+                    </div>
+                </div>
+
+                <!-- Confirm Password (ADDED BACK) -->
+                <div class="col-12 mt-2">
+                    <div class="input-group">
+                        <input type="password" id="regConfirmPass" class="form-control" placeholder="Confirm Password">
+                        <span class="input-group-text" onclick="togglePass('regConfirmPass')"><i
+                                class="bi bi-eye"></i></span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-grad mt-4" onclick="doRegister()">REGISTER</button>
+            <p class="text-center mt-3 small">
+                Already have account? <a href="#" onclick="showLogin()" class="fw-bold">Back to Login</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showRegister() { document.getElementById('login-page').classList.add('hidden'); document.getElementById('register-page').classList.remove('hidden'); document.getElementById('eduType').value = 'school'; toggleEdu(); }
+    function showLogin() { document.getElementById('register-page').classList.add('hidden'); document.getElementById('login-page').classList.remove('hidden'); }
+    function togglePass(id) { let x = document.getElementById(id); x.type = x.type === "password" ? "text" : "password"; }
+    function toggleEdu() {
+        if (document.getElementById('eduType').value === 'school') { document.getElementById('schoolBox').classList.remove('hidden'); document.getElementById('collegeBox').classList.add('hidden'); }
+        else { document.getElementById('schoolBox').classList.add('hidden'); document.getElementById('collegeBox').classList.remove('hidden'); updateYears(); }
+    }
+    function updateYears() {
+        const stream = document.getElementById('collegeStream').value; const sel = document.getElementById('collegeYear'); sel.innerHTML = "";
+        let max = stream === "Engineering" ? 4 : 3;
+        for (let i = 1; i <= max; i++) sel.add(new Option("Year " + i, "Year " + i));
+    }
+
+    // --- REGISTER LOGIC ---
+    async function doRegister() {
+        const u = document.getElementById('regName').value;
+        const e = document.getElementById('regEmail').value;
+        const p = document.getElementById('regPass').value;
+        const cp = document.getElementById('regConfirmPass').value; // Get Confirm Pass
+        const a = document.getElementById('regAge').value;
+        const t = document.getElementById('eduType').value;
+
+        // Validation
+        if (!u || !e || !p || !a) { alert("Please fill all fields"); return; }
+        if (p !== cp) { alert("❌ Passwords do not match!"); return; } // Check Match
+
+        let d = t === 'school' ? document.getElementById('schoolDetail').value : document.getElementById('collegeStream').value + " - " + document.getElementById('collegeYear').value;
+
+        const res = await fetch('/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: u, email: e, password: p, age: a, eduType: t, eduDetails: d })
+        });
+        const data = await res.json();
+        if (data.status === 'success') { alert("✅ Account Created! Please Login."); showLogin(); } else { alert(data.message); }
+    }
+
+    // --- LOGIN LOGIC ---
+    // doLogin() is defined in index.html to handle theme + tab switching together.
+    // This stub kept here for reference only — the button in HTML calls doLogin().
+</script>

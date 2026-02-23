@@ -1,0 +1,513 @@
+<!-- =====================================================
+     PART 3: SETTINGS SECTION
+     Section A: Profile — name, email, joined info
+     Section B: Theme  — light/dark toggle (localStorage)
+     ===================================================== -->
+<div id="section-settings" class="section-content hidden" style="height: 90vh; overflow-y: auto; padding: 20px;">
+    <div class="row g-4 justify-content-center">
+
+        <!-- ========== SECTION A: PROFILE ========== -->
+        <div class="col-md-6">
+            <div class="settings-card">
+
+                <h5 class="settings-section-title">
+                    <i class="bi bi-person-circle"></i> Profile
+                </h5>
+
+                <!-- Avatar -->
+                <div class="text-center mb-4">
+                    <div id="profileAvatar" class="profile-avatar mx-auto">
+                        <i class="bi bi-person-fill" style="font-size: 48px; color: white;"></i>
+                    </div>
+                    <p class="text-muted small mt-2">Your profile picture</p>
+                </div>
+
+                <!-- Profile Info -->
+                <div class="profile-info-row">
+                    <i class="bi bi-person"></i>
+                    <div>
+                        <div class="profile-label">Name</div>
+                        <div class="profile-value" id="profileName">Loading…</div>
+                    </div>
+                </div>
+
+                <div class="profile-info-row">
+                    <i class="bi bi-envelope"></i>
+                    <div>
+                        <div class="profile-label">Email</div>
+                        <div class="profile-value" id="profileEmail">Loading…</div>
+                    </div>
+                </div>
+
+                <div class="profile-info-row">
+                    <i class="bi bi-mortarboard"></i>
+                    <div>
+                        <div class="profile-label">Education</div>
+                        <div class="profile-value" id="profileEdu">Loading…</div>
+                    </div>
+                </div>
+
+                <!-- Edit Name -->
+                <hr class="my-3">
+                <label class="form-label fw-bold small text-muted">Edit Display Name:</label>
+                <div class="input-group mb-3">
+                    <input type="text" id="editNameInput" class="form-control" placeholder="Enter new name…"
+                        style="border-radius: 10px 0 0 10px; border: 2px solid #e0d7f7;">
+                    <button class="btn btn-grad" onclick="saveProfile()"
+                        style="border-radius: 0 10px 10px 0; padding: 0 20px;">
+                        <i class="bi bi-check-lg"></i> Save
+                    </button>
+                </div>
+                <div id="profileMsg" class="small text-center d-none"></div>
+
+            </div>
+        </div>
+
+        <!-- ========== SECTION B: THEME ========== -->
+        <div class="col-md-5">
+            <div class="settings-card">
+
+                <h5 class="settings-section-title">
+                    <i class="bi bi-palette"></i> Theme Settings
+                </h5>
+
+                <!-- Toggle -->
+                <div class="theme-toggle-block">
+                    <div>
+                        <div class="fw-bold" id="themeLabel">Light Mode</div>
+                        <div class="text-muted small">Choose your preferred display</div>
+                    </div>
+                    <label class="theme-switch">
+                        <input type="checkbox" id="themeToggle" onchange="applyTheme()">
+                        <span class="theme-slider"></span>
+                    </label>
+                </div>
+
+                <!-- Preview Boxes -->
+                <div class="row g-3 mt-2">
+                    <div class="col-6">
+                        <div class="theme-preview light-preview" onclick="setTheme('light')">
+                            <div class="preview-dot"></div>
+                            <div class="preview-line"></div>
+                            <div class="preview-line short"></div>
+                            <div class="theme-preview-label">☀️ Light</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="theme-preview dark-preview" onclick="setTheme('dark')">
+                            <div class="preview-dot dark"></div>
+                            <div class="preview-line dark"></div>
+                            <div class="preview-line short dark"></div>
+                            <div class="theme-preview-label dark">🌙 Dark</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Theme Badge -->
+                <div class="text-center mt-4">
+                    <span id="currentThemeBadge" class="badge rounded-pill px-4 py-2"
+                        style="background: linear-gradient(135deg, #FF3CAC, #784BA0); font-size: 13px;">
+                        Light Mode Active
+                    </span>
+                </div>
+
+                <!-- Theme Info -->
+                <div class="mt-4 p-3 rounded" style="background: #f9f8ff; border: 1px solid #ebe8ff;">
+                    <p class="small text-muted mb-1"><strong>Light Mode:</strong> White background, dark text</p>
+                    <p class="small text-muted mb-0"><strong>Dark Mode:</strong> #121212 background, white text</p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    /* ---- Settings Card ---- */
+    .settings-card {
+        background: rgba(255, 255, 255, 0.97);
+        border-radius: 20px;
+        padding: 28px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .settings-section-title {
+        font-weight: 700;
+        color: #784BA0;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #f0ebff;
+    }
+
+    /* ---- Profile Avatar ---- */
+    .profile-avatar {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #FF3CAC, #784BA0);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 20px rgba(120, 75, 160, 0.4);
+    }
+
+    /* ---- Profile Info Rows ---- */
+    .profile-info-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 14px;
+        background: #f9f8ff;
+        border-radius: 12px;
+        margin-bottom: 10px;
+        border: 1px solid #ebe8ff;
+    }
+
+    .profile-info-row i {
+        font-size: 20px;
+        color: #784BA0;
+        width: 28px;
+        text-align: center;
+    }
+
+    .profile-label {
+        font-size: 11px;
+        color: #999;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .profile-value {
+        font-weight: 600;
+        color: #1a1a2e;
+        font-size: 15px;
+    }
+
+    /* ---- Theme Toggle Switch ---- */
+    .theme-toggle-block {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px;
+        background: #f9f8ff;
+        border-radius: 14px;
+        border: 1px solid #ebe8ff;
+    }
+
+    .theme-switch {
+        position: relative;
+        display: inline-block;
+        width: 58px;
+        height: 30px;
+        flex-shrink: 0;
+    }
+
+    .theme-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .theme-slider {
+        position: absolute;
+        cursor: pointer;
+        inset: 0;
+        background: #ccc;
+        border-radius: 30px;
+        transition: 0.3s;
+    }
+
+    .theme-slider:before {
+        content: '';
+        position: absolute;
+        height: 22px;
+        width: 22px;
+        left: 4px;
+        bottom: 4px;
+        background: white;
+        border-radius: 50%;
+        transition: 0.3s;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .theme-switch input:checked+.theme-slider {
+        background: linear-gradient(135deg, #FF3CAC, #784BA0);
+    }
+
+    .theme-switch input:checked+.theme-slider:before {
+        transform: translateX(28px);
+    }
+
+    /* ---- Theme Preview Cards ---- */
+    .theme-preview {
+        border-radius: 14px;
+        padding: 16px;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: all 0.2s;
+    }
+
+    .theme-preview:hover {
+        border-color: #784BA0;
+        transform: scale(1.02);
+    }
+
+    .light-preview {
+        background: #ffffff;
+        border: 2px solid #e0d7f7;
+    }
+
+    .dark-preview {
+        background: #121212;
+        border: 2px solid #333;
+    }
+
+    .preview-dot {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #784BA0;
+        margin-bottom: 8px;
+    }
+
+    .preview-dot.dark {
+        background: #FF3CAC;
+    }
+
+    .preview-line {
+        height: 6px;
+        border-radius: 3px;
+        background: #ddd;
+        margin-bottom: 5px;
+    }
+
+    .preview-line.dark {
+        background: #444;
+    }
+
+    .preview-line.short {
+        width: 60%;
+    }
+
+    .theme-preview-label {
+        font-size: 13px;
+        font-weight: 700;
+        color: #333;
+        margin-top: 8px;
+    }
+
+    .theme-preview-label.dark {
+        color: #eee;
+    }
+
+    /* ---- DARK MODE global styles ---- */
+    body.dark-mode {
+        background: #121212 !important;
+        color: white !important;
+    }
+
+    body.dark-mode .settings-card,
+    body.dark-mode .glass-box {
+        background: #1e1e1e !important;
+        color: white !important;
+    }
+
+    body.dark-mode .profile-info-row {
+        background: #2a2a2a !important;
+        border-color: #444 !important;
+    }
+
+    body.dark-mode .profile-value {
+        color: #eee !important;
+    }
+
+    body.dark-mode .profile-label {
+        color: #aaa !important;
+    }
+
+    body.dark-mode .theme-toggle-block {
+        background: #2a2a2a !important;
+        border-color: #444 !important;
+    }
+
+    body.dark-mode .fw-bold {
+        color: #eee !important;
+    }
+
+    body.dark-mode .text-muted {
+        color: #aaa !important;
+    }
+
+    body.dark-mode .text-dark {
+        color: #eee !important;
+    }
+
+    body.dark-mode .form-control {
+        background: #2a2a2a !important;
+        color: white !important;
+        border-color: #555 !important;
+    }
+
+    body.dark-mode .bg-white {
+        background: #1e1e1e !important;
+        color: white !important;
+    }
+
+    body.dark-mode .bg-light {
+        background: #2a2a2a !important;
+    }
+
+    body.dark-mode .border {
+        border-color: #444 !important;
+    }
+
+    body.dark-mode .card {
+        background: #1e1e1e !important;
+    }
+
+    body.dark-mode .card-body {
+        background: #1e1e1e !important;
+        color: white !important;
+    }
+
+    body.dark-mode #historyList .history-item {
+        background: #2a2a2a !important;
+        border-color: #444 !important;
+    }
+
+    body.dark-mode #historyList .history-item .res {
+        color: #eee !important;
+    }
+
+    body.dark-mode textarea,
+    body.dark-mode input {
+        background: #2a2a2a !important;
+        color: white !important;
+    }
+
+    body.dark-mode .sidebar {
+        background: #1a1a2e !important;
+    }
+
+    body.dark-mode .nav-btn {
+        color: #ccc !important;
+    }
+
+    body.dark-mode .nav-btn:hover {
+        background: #2a2a2a !important;
+    }
+</style>
+
+<script>
+    // ================================================================
+    // THEME MANAGEMENT — persisted in localStorage, applied to <body>
+    // ================================================================
+
+    /** Apply the current theme from localStorage */
+    function initTheme() {
+        const saved = localStorage.getItem('edusmartTheme') || 'light';
+        applyThemeDirectly(saved);
+    }
+
+    /** Toggle handler from the switch */
+    function applyTheme() {
+        const isDark = document.getElementById('themeToggle').checked;
+        applyThemeDirectly(isDark ? 'dark' : 'light');
+    }
+
+    /** Set theme by name (called from preview card clicks too) */
+    function setTheme(mode) {
+        document.getElementById('themeToggle').checked = (mode === 'dark');
+        applyThemeDirectly(mode);
+    }
+
+    /** Core: Apply theme to body and save to localStorage */
+    function applyThemeDirectly(mode) {
+        if (mode === 'dark') {
+            document.body.classList.add('dark-mode');
+            document.getElementById('themeToggle').checked = true;
+            document.getElementById('themeLabel').textContent = 'Dark Mode';
+            document.getElementById('currentThemeBadge').textContent = '🌙 Dark Mode Active';
+        } else {
+            document.body.classList.remove('dark-mode');
+            document.getElementById('themeToggle').checked = false;
+            document.getElementById('themeLabel').textContent = 'Light Mode';
+            document.getElementById('currentThemeBadge').textContent = '☀️ Light Mode Active';
+        }
+        localStorage.setItem('edusmartTheme', mode);
+    }
+
+    // ================================================================
+    // PROFILE MANAGEMENT
+    // ================================================================
+
+    /** Load profile from backend and fill UI */
+    async function loadProfile() {
+        try {
+            const resp = await fetch('/settings/profile');
+            const data = await resp.json();
+
+            if (data.status === 'success') {
+                document.getElementById('profileName').textContent = data.username || '—';
+                document.getElementById('profileEmail').textContent = data.email || '—';
+                document.getElementById('profileEdu').textContent =
+                    data.education_details
+                        ? `${data.education_type} — ${data.education_details}`
+                        : (data.education_type || '—');
+                document.getElementById('editNameInput').value = data.username || '';
+
+                // Initials in avatar
+                const initials = (data.username || 'U')[0].toUpperCase();
+                document.getElementById('profileAvatar').innerHTML =
+                    `<span style="font-size:36px; color:white; font-weight:bold;">${initials}</span>`;
+            }
+        } catch (_) {
+            /* silent fail — user may not be logged in yet */
+        }
+    }
+
+    /** Save updated name to backend */
+    async function saveProfile() {
+        const newName = document.getElementById('editNameInput').value.trim();
+        const msgEl = document.getElementById('profileMsg');
+
+        if (!newName) {
+            msgEl.textContent = '⚠ Please enter a name.';
+            msgEl.className = 'small text-center text-danger';
+            msgEl.classList.remove('d-none');
+            return;
+        }
+
+        try {
+            const resp = await fetch('/settings/profile', {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username: newName })
+            });
+            const data = await resp.json();
+
+            if (data.status === 'success') {
+                document.getElementById('profileName').textContent = data.username;
+                document.getElementById('displayUser').innerText = data.username; // update sidebar
+                const initials = data.username[0].toUpperCase();
+                document.getElementById('profileAvatar').innerHTML =
+                    `<span style="font-size:36px; color:white; font-weight:bold;">${initials}</span>`;
+                msgEl.textContent = '✅ Name updated successfully!';
+                msgEl.className = 'small text-center text-success';
+            } else {
+                msgEl.textContent = '⚠ ' + (data.message || 'Update failed.');
+                msgEl.className = 'small text-center text-danger';
+            }
+        } catch (_) {
+            msgEl.textContent = '⚠ Connection error.';
+            msgEl.className = 'small text-center text-danger';
+        }
+        msgEl.classList.remove('d-none');
+    }
+
+    // Called from navigation when settings tab opens
+    function onSettingsTabOpen() {
+        loadProfile();
+    }
+</script>

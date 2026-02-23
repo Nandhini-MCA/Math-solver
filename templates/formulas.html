@@ -1,0 +1,223 @@
+<div id="section-formulas" class="section-content glass-box hidden" style="margin-top: 0; height: 85vh; padding: 0; overflow: hidden;">
+    <div class="row h-100 g-0">
+        
+        <!-- 1. TOPICS SIDEBAR -->
+        <div class="col-md-3 border-end bg-light" style="border-top-left-radius: 20px; border-bottom-left-radius: 20px; overflow-y: auto;">
+            <div class="p-3">
+                <h5 class="fw-bold text-primary mb-3"><i class="bi bi-list-ul"></i> Chapters</h5>
+                <div class="nav flex-column nav-pills" id="formula-tabs" role="tablist" aria-orientation="vertical">
+                    <button class="nav-link active text-start" data-bs-toggle="pill" data-bs-target="#f-sets">1. Number Sets</button>
+                    <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#f-algebra">2. Algebra</button>
+                    <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#f-geometry">3. Geometry</button>
+                    <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#f-trig">4. Trigonometry</button>
+                    <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#f-matrices">5. Matrices</button>
+                    <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#f-vectors">6. Vectors</button>
+                    <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#f-analytic">7. Analytic Geom</button>
+                    <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#f-calc-diff">8. Derivatives</button>
+                    <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#f-calc-int">9. Integrals</button>
+                    <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#f-diff-eq">10. Diff Equations</button>
+                    <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#f-series">11. Series</button>
+                    <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#f-prob">12. Probability</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. CONTENT AREA -->
+        <div class="col-md-9" style="overflow-y: auto; height: 100%; padding: 30px; background-color: #f8f9fa;">
+            <div class="tab-content" id="formula-content">
+                
+                <!-- CH 1: NUMBER SETS -->
+                <div class="tab-pane fade show active" id="f-sets">
+                    <h3 class="border-bottom pb-2">1. Number Sets</h3>
+                    <div class="bg-white p-3 rounded shadow-sm mb-3">
+                        <p><b>Natural Numbers (N):</b> {1, 2, 3, ...}</p>
+                        <p><b>Integers (Z):</b> {..., -2, -1, 0, 1, 2, ...}</p>
+                        <p><b>Rational Numbers (Q):</b> p/q where q ≠ 0</p>
+                        <p><b>Complex Numbers (C):</b> z = a + bi, where i² = -1</p>
+                    </div>
+                    <div class="bg-white p-3 rounded shadow-sm">
+                        <h5>Complex Number Properties</h5>
+                        <code>i² = -1</code><br>
+                        <code>i³ = -i</code><br>
+                        <code>i⁴ = 1</code>
+                    </div>
+                </div>
+
+                <!-- CH 2: ALGEBRA -->
+                <div class="tab-pane fade" id="f-algebra">
+                    <h3 class="border-bottom pb-2">2. Algebra</h3>
+                    <h5 class="text-primary mt-3">Factoring Formulas</h5>
+                    <div class="row">
+                        <div class="col-6 mb-2"><div class="bg-white p-2 border rounded"><code>(a + b)² = a² + 2ab + b²</code></div></div>
+                        <div class="col-6 mb-2"><div class="bg-white p-2 border rounded"><code>(a - b)² = a² - 2ab + b²</code></div></div>
+                        <div class="col-6 mb-2"><div class="bg-white p-2 border rounded"><code>a² - b² = (a - b)(a + b)</code></div></div>
+                        <div class="col-6 mb-2"><div class="bg-white p-2 border rounded"><code>(a + b)³ = a³ + 3a²b + 3ab² + b³</code></div></div>
+                        <div class="col-6 mb-2"><div class="bg-white p-2 border rounded"><code>a³ + b³ = (a + b)(a² - ab + b²)</code></div></div>
+                        <div class="col-6 mb-2"><div class="bg-white p-2 border rounded"><code>a³ - b³ = (a - b)(a² + ab + b²)</code></div></div>
+                    </div>
+                    <h5 class="text-primary mt-3">Roots & Powers</h5>
+                    <div class="bg-white p-3 border rounded mb-3">
+                        <code>xᵃ · xᵇ = xᵃ⁺ᵇ</code> &nbsp;|&nbsp; 
+                        <code>(xᵃ)ᵇ = xᵃᵇ</code> &nbsp;|&nbsp; 
+                        <code>x⁻ᵃ = 1 / xᵃ</code> <br>
+                        <code>x⁰ = 1</code> &nbsp;|&nbsp; 
+                        <code>√xy = √x · √y</code>
+                    </div>
+                    <h5 class="text-primary mt-3">Quadratic Equation</h5>
+                    <div class="alert alert-warning">
+                        For <b>ax² + bx + c = 0</b>:<br>
+                        <h4 class="text-center mt-2">x = [-b ± √(b² - 4ac)] / 2a</h4>
+                    </div>
+                </div>
+
+                <!-- CH 3: GEOMETRY -->
+                <div class="tab-pane fade" id="f-geometry">
+                    <h3 class="border-bottom pb-2">3. Geometry</h3>
+                    <h5 class="text-success mt-3">2D Shapes</h5>
+                    <table class="table table-bordered bg-white">
+                        <thead class="table-light"><tr><th>Shape</th><th>Area</th><th>Perimeter</th></tr></thead>
+                        <tbody>
+                            <tr><td>Square</td><td>a²</td><td>4a</td></tr>
+                            <tr><td>Rectangle</td><td>l × w</td><td>2(l + w)</td></tr>
+                            <tr><td>Triangle</td><td>½ b h</td><td>a + b + c</td></tr>
+                            <tr><td>Circle</td><td>πr²</td><td>2πr</td></tr>
+                            <tr><td>Trapezoid</td><td>½(a+b)h</td><td>Sum of sides</td></tr>
+                        </tbody>
+                    </table>
+                    <h5 class="text-success mt-3">3D Shapes</h5>
+                    <table class="table table-bordered bg-white">
+                        <thead class="table-light"><tr><th>Shape</th><th>Volume</th><th>Surface Area</th></tr></thead>
+                        <tbody>
+                            <tr><td>Cube</td><td>a³</td><td>6a²</td></tr>
+                            <tr><td>Cylinder</td><td>πr²h</td><td>2πr(r + h)</td></tr>
+                            <tr><td>Sphere</td><td>4/3 πr³</td><td>4πr²</td></tr>
+                            <tr><td>Cone</td><td>1/3 πr²h</td><td>πr(r + √(h²+r²))</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- CH 4: TRIGONOMETRY -->
+                <div class="tab-pane fade" id="f-trig">
+                    <h3 class="border-bottom pb-2">4. Trigonometry</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="p-3 bg-white border rounded mb-3">
+                                <b>Basic Definitions</b><br>sin x = Opp/Hyp<br>cos x = Adj/Hyp<br>tan x = sin x / cos x
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 bg-white border rounded mb-3">
+                                <b>Values</b><br>sin 0 = 0, sin 90 = 1<br>cos 0 = 1, cos 90 = 0<br>tan 45 = 1
+                            </div>
+                        </div>
+                    </div>
+                    <h5 class="text-warning mt-2">Identities</h5>
+                    <ul class="list-group">
+                        <li class="list-group-item">sin²x + cos²x = 1</li>
+                        <li class="list-group-item">1 + tan²x = sec²x</li>
+                        <li class="list-group-item">sin(2x) = 2sin x cos x</li>
+                        <li class="list-group-item">cos(2x) = cos²x - sin²x</li>
+                    </ul>
+                </div>
+
+                <!-- CH 5: MATRICES -->
+                <div class="tab-pane fade" id="f-matrices">
+                    <h3 class="border-bottom pb-2">5. Matrices</h3>
+                    <div class="bg-white p-3 border rounded shadow-sm">
+                        <h5>Determinant (2x2)</h5><p>|A| = ad - bc</p><hr>
+                        <h5>Inverse Matrix (2x2)</h5><p>A⁻¹ = (1/|A|) × Matrix(d, -b, -c, a)</p>
+                    </div>
+                </div>
+
+                <!-- CH 6: VECTORS -->
+                <div class="tab-pane fade" id="f-vectors">
+                    <h3 class="border-bottom pb-2">6. Vectors</h3>
+                    <div class="bg-white p-3 border rounded shadow-sm">
+                        <p><b>Magnitude:</b> |v| = √(x² + y² + z²)</p>
+                        <p><b>Dot Product:</b> a · b = |a||b|cosθ</p>
+                        <p><b>Cross Product:</b> |a × b| = |a||b|sinθ</p>
+                    </div>
+                </div>
+
+                <!-- CH 7: ANALYTIC -->
+                <div class="tab-pane fade" id="f-analytic">
+                    <h3 class="border-bottom pb-2">7. Analytic Geometry</h3>
+                    <div class="bg-white p-3 border rounded shadow-sm">
+                        <p><b>Distance:</b> d = √((x₂-x₁)² + (y₂-y₁)²)</p>
+                        <p><b>Midpoint:</b> M = ((x₁+x₂)/2, (y₁+y₂)/2)</p>
+                        <p><b>Slope:</b> m = (y₂-y₁) / (x₂-x₁)</p>
+                        <p><b>Line Eq:</b> y = mx + c</p>
+                    </div>
+                </div>
+
+                <!-- CH 8: DERIVATIVES -->
+                <div class="tab-pane fade" id="f-calc-diff">
+                    <h3 class="border-bottom pb-2">8. Derivatives</h3>
+                    <table class="table table-striped bg-white">
+                        <thead><tr><th>Function f(x)</th><th>Derivative f'(x)</th></tr></thead>
+                        <tbody>
+                            <tr><td>c (constant)</td><td>0</td></tr>
+                            <tr><td>xⁿ</td><td>nxⁿ⁻¹</td></tr>
+                            <tr><td>ln(x)</td><td>1/x</td></tr>
+                            <tr><td>eˣ</td><td>eˣ</td></tr>
+                            <tr><td>sin(x)</td><td>cos(x)</td></tr>
+                            <tr><td>cos(x)</td><td>-sin(x)</td></tr>
+                        </tbody>
+                    </table>
+                    <div class="bg-white p-3 border rounded mt-3">
+                        <b>Product Rule:</b> (uv)' = u'v + uv'<br><b>Quotient Rule:</b> (u/v)' = (u'v - uv') / v²
+                    </div>
+                </div>
+
+                <!-- CH 9: INTEGRALS -->
+                <div class="tab-pane fade" id="f-calc-int">
+                    <h3 class="border-bottom pb-2">9. Integrals</h3>
+                    <table class="table table-striped bg-white">
+                        <thead><tr><th>Function f(x)</th><th>Integral ∫f(x)dx</th></tr></thead>
+                        <tbody>
+                            <tr><td>xⁿ</td><td>xⁿ⁺¹ / (n+1) + C</td></tr>
+                            <tr><td>1/x</td><td>ln|x| + C</td></tr>
+                            <tr><td>eˣ</td><td>eˣ + C</td></tr>
+                            <tr><td>cos(x)</td><td>sin(x) + C</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- CH 10: DIFF EQ -->
+                <div class="tab-pane fade" id="f-diff-eq">
+                    <h3 class="border-bottom pb-2">10. Differential Equations</h3>
+                    <div class="bg-white p-3 border rounded">
+                        <p><b>Separable:</b> dy/dx = f(x)g(y) → ∫dy/g(y) = ∫f(x)dx</p>
+                        <p><b>Linear (1st Order):</b> dy/dx + P(x)y = Q(x)</p>
+                    </div>
+                </div>
+
+                <!-- CH 11: SERIES -->
+                <div class="tab-pane fade" id="f-series">
+                    <h3 class="border-bottom pb-2">11. Series</h3>
+                    <div class="bg-white p-3 border rounded">
+                        <p><b>Arithmetic Sum:</b> S = n/2 (a + l)</p>
+                        <p><b>Geometric Sum:</b> S = a(1 - rⁿ) / (1 - r)</p>
+                        <p><b>Infinite Geo:</b> S = a / (1 - r)</p>
+                        <p><b>Taylor Series:</b> f(x) = Σ fⁿ(a)(x-a)ⁿ / n!</p>
+                    </div>
+                </div>
+
+                <!-- CH 12: PROBABILITY -->
+                <div class="tab-pane fade" id="f-prob">
+                    <h3 class="border-bottom pb-2">12. Probability</h3>
+                    <div class="bg-white p-3 border rounded">
+                        <p><b>Probability:</b> P(A) = Favorable / Total</p>
+                        <p><b>P(A or B):</b> P(A) + P(B) - P(A and B)</p>
+                        <p><b>Conditional:</b> P(A|B) = P(A and B) / P(B)</p>
+                        <p><b>Permutation:</b> nPr = n! / (n-r)!</p>
+                        <p><b>Combination:</b> nCr = n! / [r!(n-r)!]</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
